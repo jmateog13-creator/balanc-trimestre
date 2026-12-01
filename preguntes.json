@@ -4,7 +4,8 @@
   "parts": {
     "1": "El salt de 2n a 3r",
     "2": "Sobreposar-se",
-    "3": "El 2n trimestre"
+    "3": "Com estudio",
+    "4": "El 2n trimestre"
   },
   "intro": [
     "Agafa un full i posa-hi el teu nom. Pensa bé cada pregunta abans d'escriure.",
@@ -58,22 +59,43 @@
       "ex": "«El profe de mates a l'hora de dubtes» o «La meva germana amb l'anglès»."
     },
     {
-      "id": "objectiu",
+      "id": "com",
       "part": 3,
+      "linies": 3,
+      "text": "Quan estudies per a un examen, què fas exactament?",
+      "ex": "«Llegeixo els apunts dues o tres vegades» o «Subratllo el llibre»."
+    },
+    {
+      "id": "on",
+      "part": 3,
+      "linies": 3,
+      "text": "On i amb què estudies? Hi ha soroll, el mòbil a prop, la tele…?",
+      "ex": "«A l'habitació, amb el mòbil al costat i música»."
+    },
+    {
+      "id": "provar",
+      "part": 3,
+      "linies": 3,
+      "text": "Quina manera d'estudiar provaràs al 2n trimestre?",
+      "ex": "«Fer-me preguntes i respondre-les sense mirar», «Fer exercicis», «Explicar-ho a algú» o «Repartir-ho en tres dies»."
+    },
+    {
+      "id": "objectiu",
+      "part": 4,
       "linies": 3,
       "text": "Un sol objectiu per al 2n trimestre, que sigui realista.",
       "ex": "«Passar de 4 NA a 2» o «Lliurar totes les feines de Tecno»."
     },
     {
       "id": "habit",
-      "part": 3,
+      "part": 4,
       "linies": 3,
       "text": "Un hàbit petit que començaràs aquesta mateixa setmana.",
       "ex": "«Dilluns i dimecres, 30 minuts de mates a les 18 h, sense mòbil»."
     },
     {
       "id": "carta",
-      "part": 3,
+      "part": 4,
       "linies": 6,
       "text": "Escriu-te un missatge d'ànim per llegir-lo al març.",
       "ex": "«Hola! Sé que al principi va costar. Has complert l'objectiu? Si no, encara hi ets a temps»."
