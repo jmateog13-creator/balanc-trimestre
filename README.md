@@ -1,8 +1,8 @@
 # 📊 Balanç del trimestre
 
-Tutoria de final de trimestre: mirar el 1r trimestre per millorar al 2n i a la nota final, amb un compromís concret. **Sense mòbils:** el profe projecta una pregunta cada vegada i els alumnes escriuen en un full **amb el nom**. El profe el guarda i **el torna al març**, abans de les notes del segon trimestre.
+Tutoria de final de trimestre: el salt de 2n a 3r costa; reconèixer-ho, sobreposar-se i marcar un objectiu realista per al 2n trimestre. **Sense mòbils:** el profe projecta una pregunta cada vegada i els alumnes escriuen en un full **amb el nom**. El profe el guarda i **el torna al març**, abans de les notes del segon trimestre.
 
-- `index.html`: portada, 11 preguntes en tres parts i comiat. Sense temporitzador: Espai o → avança, ← torna, **F** pantalla completa.
+- `index.html`: portada, 9 preguntes en tres parts i comiat. Sense temporitzador: Espai o → avança, ← torna, **F** pantalla completa.
 - `full.html`: full per imprimir.
 - `preguntes.json`: preguntes i línies del full (`linies`). Es pot editar.
 

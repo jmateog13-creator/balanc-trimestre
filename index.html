@@ -67,7 +67,12 @@ function pinta(){
     cos=`<span class="osd">■ ON SOM · LA CLASSE EN CONJUNT</span>
       <p class="frase">De cada 100 alumnes de la classe, al 1r trimestre:</p>
       <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span>${k===2&&DADES[3]!=null?`<em>Dins d'aquest ${DADES[2]}%: un <strong>${DADES[3]}%</strong> de la classe en té <strong>5 o més</strong></em>`:''}</div>`).join('')}</div>
-      <p class="canvi">El 1r trimestre ja està fet. El 2n i la nota final encara els pots canviar.</p>`;
+      <p class="canvi">El 1r trimestre ja està fet. El 2n i la nota final encara són a les vostres mans.</p>`;
+    peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
+  } else if(d.k==='salt'){
+    cos=`<span class="osd">■ ABANS DE COMENÇAR</span><h1 style="font-size:clamp(40px,6vw,100px)">El salt de <span>2n a 3r</span></h1>
+      <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px">${D.salt.punts.map(x=>`<li class="frase">${esc(x)}</li>`).join('')}</ul>
+      <p class="canvi">${esc(D.salt.missatge)}</p>`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else if(d.k==='taula'){
     cos=`<span class="osd">■ COPIA AQUESTA TAULA AL TEU FULL</span>
@@ -91,7 +96,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F') document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 });
 $('#app').addEventListener('click',e=>{ if(e.target.closest('[data-go]')) return mou(1); if(e.target.closest('a')) return; mou(e.clientX<innerWidth/3?-1:1); });
-fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{ D=j; diapos=[{k:'portada'},...(DADES?[{k:'dades'}]:[]),{k:'taula'},...D.preguntes.map((p,j)=>({k:'q',p,j})),{k:'final'}]; pinta(); });
+fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{ D=j; diapos=[{k:'portada'},...(DADES?[{k:'dades'}]:[]),{k:'salt'},{k:'taula'},...D.preguntes.map((p,j)=>({k:'q',p,j})),{k:'final'}]; pinta(); });
 </script>
 </body>
 </html>

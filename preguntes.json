@@ -1,14 +1,14 @@
 {
   "titol": "Balanç del trimestre",
-  "subtitol": "El 1r trimestre ja està fet. Escriu què faràs al 2n i per arribar bé al final de curs.",
+  "subtitol": "Passar de 2n a 3r costa. És normal que el 1r trimestre hagi anat pitjor: ara toca refer-se.",
   "parts": {
-    "1": "Què n'aprenc del 1r trimestre",
-    "2": "Com treballaré a partir d'ara",
-    "3": "El meu compromís"
+    "1": "El salt de 2n a 3r",
+    "2": "Sobreposar-se",
+    "3": "El 2n trimestre"
   },
   "intro": [
-    "Les notes del 1r trimestre són del 1r. Avui pensem en el 2n i en la nota final.",
-    "Agafa un full i posa-hi el teu nom. Ningú més no el llegirà: el guardaré jo i te'l tornaré al març."
+    "Agafa un full i posa-hi el teu nom. Pensa bé cada pregunta abans d'escriure.",
+    "Ningú més no el llegirà: el guardaré jo i te'l tornaré al març."
   ],
   "final": [
     "Comprova que hi has posat el nom, plega el full i lliura'l al profe.",
@@ -16,81 +16,76 @@
   ],
   "preguntes": [
     {
-      "id": "millorar",
-      "part": 1,
-      "linies": 5,
-      "text": "Mira la taula: a quines matèries vols millorar més? Què hauràs de fer diferent en cada una?",
-      "ex": "«Tecno: de NA a AS, lliurant totes les pràctiques. Anglès: d'AS a AN, fent els deures cada dia»."
-    },
-    {
-      "id": "continuar",
+      "id": "dificil",
       "part": 1,
       "linies": 3,
-      "text": "Què t'ha funcionat al 1r trimestre i continuaràs fent?",
-      "ex": "«A Socials fer esquemes m'ha anat bé: ho faré també a Bio-Geo»."
+      "text": "Què t'ha costat més del pas de 2n a 3r?",
+      "ex": "«Hi ha més exàmens i se m'acumulen» o «Ningú no ens recorda les coses»."
     },
     {
-      "id": "deixar",
+      "id": "abans",
       "part": 1,
       "linies": 3,
-      "text": "Què no t'ha funcionat i canviaràs al 2n trimestre?",
-      "ex": "«Estudiar la nit abans. Començaré tres dies abans»."
+      "text": "Què feies a 2n que a 3r ja no t'ha funcionat?",
+      "ex": "«Estudiar el dia abans: a 2n aprovava, ara no»."
     },
     {
-      "id": "esforc",
-      "part": 2,
-      "linies": 2,
-      "text": "Del 0 al 10, quant t'esforçaràs al 2n trimestre? En què es notarà?",
-      "ex": "«Un 8: faré els deures el mateix dia i repassaré els caps de setmana»."
+      "id": "sentit",
+      "part": 1,
+      "linies": 3,
+      "text": "Com t'has sentit aquest trimestre amb aquest canvi?",
+      "ex": "«Una mica perdut/da al principi» o «Estressat/da amb tants exàmens»."
     },
     {
-      "id": "feines",
-      "part": 2,
-      "linies": 2,
-      "text": "Què faràs per lliurar totes les feines a temps?",
-      "ex": "«Apuntaré cada feina a l'agenda i miraré l'agenda cada tarda»."
-    },
-    {
-      "id": "examen",
+      "id": "superat",
       "part": 2,
       "linies": 3,
-      "text": "Com prepararàs els exàmens i quan començaràs?",
-      "ex": "«Tres dies abans: resum el primer dia, exercicis el segon, repàs el tercer»."
+      "text": "Recorda una cosa que et va costar molt i al final vas aconseguir. Com ho vas fer?",
+      "ex": "«Aprendre a nedar: hi anava cada setmana encara que no en tingués ganes»."
     },
     {
-      "id": "distreu",
+      "id": "materia",
       "part": 2,
       "linies": 3,
-      "text": "Què et distreu més i què faràs perquè no et passi?",
-      "ex": "«El mòbil: el deixaré a la cuina mentre faig deures»."
+      "text": "Mira la taula: quina matèria et costa més ara mateix? Què t'ajudaria?",
+      "ex": "«Tecno: preguntar els dubtes a classe en lloc de quedar-me callat/da»."
+    },
+    {
+      "id": "ajuda",
+      "part": 2,
+      "linies": 3,
+      "text": "Qui et pot ajudar? (el tutor, algun profe, un company, algú de casa)",
+      "ex": "«El profe de mates a l'hora de dubtes» o «La meva germana amb l'anglès»."
     },
     {
       "id": "objectiu",
       "part": 3,
-      "linies": 4,
-      "text": "Escriu un objectiu per al 2n trimestre i un altre per al final de curs.",
-      "ex": "«2n trimestre: com a màxim 1 NA. Final de curs: tot aprovat i dos AN»."
+      "linies": 3,
+      "text": "Un sol objectiu per al 2n trimestre, que sigui realista.",
+      "ex": "«Passar de 4 NA a 2» o «Lliurar totes les feines de Tecno»."
     },
     {
-      "id": "canvi",
+      "id": "habit",
       "part": 3,
       "linies": 3,
-      "text": "Una cosa que començaràs aquesta mateixa setmana: què, quan i quants dies.",
+      "text": "Un hàbit petit que començaràs aquesta mateixa setmana.",
       "ex": "«Dilluns i dimecres, 30 minuts de mates a les 18 h, sense mòbil»."
-    },
-    {
-      "id": "ajuda",
-      "part": 3,
-      "linies": 3,
-      "text": "Quina ajuda necessites per aconseguir-ho? (del tutor, dels profes o de casa)",
-      "ex": "«Seure més endavant», «Que m'ensenyin a fer esquemes» o «Un lloc tranquil a casa»."
     },
     {
       "id": "carta",
       "part": 3,
       "linies": 6,
-      "text": "Escriu-te un missatge per llegir-lo al març.",
-      "ex": "«Hola! Has fet els 30 minuts de mates? Si no, encara hi ets a temps»."
+      "text": "Escriu-te un missatge d'ànim per llegir-lo al març.",
+      "ex": "«Hola! Sé que al principi va costar. Has complert l'objectiu? Si no, encara hi ets a temps»."
     }
-  ]
+  ],
+  "salt": {
+    "titol": "El salt de 2n a 3r",
+    "punts": [
+      "Més matèries, més exàmens i més feina per lliurar.",
+      "Els profes esperen que t'organitzis sol o sola.",
+      "Allò que a 2n et funcionava, ara sovint ja no n'hi ha prou."
+    ],
+    "missatge": "Si el 1r trimestre ha anat pitjor, no vol dir que no en siguis capaç: vol dir que el canvi costa. Ara toca sobreposar-se."
+  }
 }
