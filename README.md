@@ -6,4 +6,4 @@ Tutoria de final de trimestre: reflexió sobre les notes, la manera de treballar
 - `full.html`: full per imprimir.
 - `preguntes.json`: preguntes, minuts (`min`) i línies del full (`linies`). Es pot editar. Total: uns 28 minuts d'escriptura.
 
-Opcional: diapositiva «On som» amb percentatges del grup. No es desen al repositori: s'afegeixen a l'enllaç, `index.html#d=tot_aprovat,1-2_NA,3_o_més;AE,AN,AS,NA` (números enters).
+Opcional: diapositiva «On som» amb percentatges del grup. No es desen al repositori: s'afegeixen a l'enllaç, `index.html#d=tot_aprovat,1-2_NA,3_o_més` (percentatges d'alumnes, números enters).

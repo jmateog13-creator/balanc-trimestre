@@ -42,10 +42,6 @@ h1 span,.num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-backg
 .dades div{background:#ffffff14;border-radius:18px;padding:16px 20px}
 .dades b{display:block;font:900 clamp(40px,6vw,100px)/1 var(--display)}
 .dades span{font:700 clamp(16px,1.7vw,28px) var(--text)}
-.pila{display:flex;height:clamp(44px,6vh,70px);border-radius:14px;overflow:hidden}
-.pila i{display:grid;place-items:center;font:900 clamp(16px,1.8vw,30px) var(--display);color:var(--fosc);font-style:normal;white-space:nowrap}
-.llegenda{display:flex;gap:22px;flex-wrap:wrap;font:700 clamp(14px,1.3vw,22px) var(--text)}
-.llegenda s{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;text-decoration:none}
 .canvi{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--fosc);border-radius:18px;padding:16px 24px;font:900 clamp(20px,2.4vw,40px)/1.25 var(--display);margin:0}
 @keyframes parp{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -56,8 +52,8 @@ h1 span,.num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-backg
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-/* percentatges del grup: NO es desen al repositori; van a l'enllaç després de # (bandes;notes) i no s'envien a cap servidor */
-const DADES=(()=>{ const m=location.hash.match(/^#d=([\d,]+);([\d,]+)$/); if(!m) return null; const a=m[1].split(',').map(Number), b=m[2].split(',').map(Number); return a.length===3&&b.length===4?[a,b]:null; })();
+/* percentatges del grup: NO es desen al repositori; van a l'enllaç després de # (tot aprovat, 1-2 NA, 3 o més) i no s'envien a cap servidor */
+const DADES=(()=>{ const m=location.hash.match(/^#d=(\d+),(\d+),(\d+)/); return m?m.slice(1,4).map(Number):null; })();
 let D, i=0, diapos=[], t=null, segons=0, total=0, fet=new Set(), pausa=false, ctx=null;
 function pip(n=3){ try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); for(let k=0;k<n;k++){ const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=880; g.gain.value=.15; o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+k*.28); o.stop(ctx.currentTime+k*.28+.16);} }catch{} }
 const minDe=p=>(p.min||D.min||3)*60;
@@ -69,12 +65,9 @@ function pinta(){
     cos=`<span class="osd">● TUTORIA · ${D.preguntes.length} PREGUNTES</span><h1>Balanç del <span>trimestre</span></h1>${D.intro.map(x=>`<p class="frase">${esc(x)}</p>`).join('')}<div class="fila"><button class="btn" data-go="1">Començar →</button><a class="btn sec" href="full.html" target="_blank">🖨️ Full per imprimir</a></div>`;
     peu=`<span></span><span>Espai: següent →</span>`;
   } else if(d.k==='dades'){
-    const noms=['Excel·lent (AE)','Notable (AN)','Satisfactori (AS)','No assolit (NA)'], col=['#7ee8a2','#7fd3ff','#ffd166','#ff6b8b'];
     cos=`<span class="osd">■ ON SOM · LA CLASSE EN CONJUNT</span>
-      <div class="dades">${['tot aprovat','amb 1 o 2 NA','amb 3 NA o més'].map((t,k)=>`<div><b>${DADES[0][k]}%</b><span>${t}</span></div>`).join('')}</div>
-      <p class="frase" style="font-size:clamp(16px,1.6vw,26px)">Totes les notes de la classe juntes:</p>
-      <div class="pila">${DADES[1].map((v,k)=>`<i style="width:${v}%;background:${col[k]}">${v}%</i>`).join('')}</div>
-      <div class="llegenda">${noms.map((n,k)=>`<span><s style="background:${col[k]}"></s>${n}</span>`).join('')}</div>
+      <p class="frase">De cada 100 alumnes de la classe, ara mateix:</p>
+      <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span></div>`).join('')}</div>
       <p class="canvi">Encara hi ha coses que es poden canviar: l'avaluació és aquesta tarda.</p>`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else if(d.k==='q'){
