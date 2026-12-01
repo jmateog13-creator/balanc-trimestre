@@ -33,9 +33,14 @@ h1 span,.num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-backg
 .llista li{counter-increment:q;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#ffffff12;border-radius:14px;padding:8px 14px;font:700 clamp(14px,1.4vw,26px)/1.22 var(--text)}
 .llista li::before{content:counter(q);font:900 clamp(16px,1.8vw,30px)/1 var(--display);color:var(--g2);min-width:1.4em}
 .dades{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px}
+.fila-dades{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.4vw,40px);align-items:center}
+.queso{position:relative;width:clamp(170px,20vw,340px);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 40px #0007}
+.queso::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px #0e0b1f55}
+.queso i{position:absolute;transform:translate(-50%,-50%);font:900 clamp(14px,1.6vw,28px) var(--display);color:var(--fosc);font-style:normal;text-shadow:0 1px 0 #fff6}
+.queso i.fosc{color:#fff;text-shadow:none}
 .dades div{background:#ffffff14;border-radius:18px;padding:16px 20px}
 .dades b{display:block;font:900 clamp(40px,6vw,100px)/1 var(--display)}
-.dades em{display:block;margin-top:12px;background:#ff6b8b33;border-radius:12px;padding:10px 14px;font:700 clamp(15px,1.5vw,25px)/1.25 var(--text);font-style:normal}
+.dades em{display:block;margin-top:12px;background:#ff6b8b33;border-left:8px solid #c2185b;border-radius:12px;padding:10px 14px;font:700 clamp(15px,1.5vw,25px)/1.25 var(--text);font-style:normal}
 .dades em strong{color:#ff9db2;font-size:1.15em}
 .dades span{font:700 clamp(16px,1.7vw,28px) var(--text)}
 .ex{margin:0;font:400 clamp(18px,2vw,32px)/1.35 var(--text);color:var(--suau);background:#ffffff12;border-left:6px solid var(--g2);border-radius:12px;padding:12px 20px;max-width:34em}
@@ -56,6 +61,13 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>
 /* percentatges del grup: NO es desen al repositori; van a l'enllaç després de # (tot aprovat, 1-2 NA, 3 o més, i opcionalment 5 o més) i no s'envien a cap servidor */
 const DADES=(()=>{ const m=location.hash.match(/^#d=(\d+),(\d+),(\d+)(?:,(\d+))?/); return m?m.slice(1).map(x=>x==null?null:Number(x)):null; })();
 const MATERIES=['Català','Castellà','Anglès','Mates','Bio-Geo','FiQ','Tecno','Socials','Música','Ed. Física','Francès o optativa','Projecte I','Projecte II'];
+/* formatget amb els mateixos colors que les targetes; el vermell es parteix en 3-4 NA i 5 o més */
+function queso(){
+  const [a,b,c,e]=DADES, t=[['#7ee8a2',a],['#ffd166',b]].concat(e!=null?[['#ff6b8b',c-e],['#c2185b',e,1]]:[['#ff6b8b',c]]);
+  let acc=0; const grad=[], et=[];
+  for(const [col,v,fosc] of t){ if(v<=0) continue; grad.push(`${col} ${acc}% ${acc+v}%`); const mig=(acc+v/2)/100*2*Math.PI; if(v>=6) et.push(`<i${fosc?' class="fosc"':''} style="left:${50+33*Math.sin(mig)}%;top:${50-33*Math.cos(mig)}%">${v}%</i>`); acc+=v; }
+  return `<div class="queso" role="img" aria-label="Gràfic de formatget" style="background:conic-gradient(${grad.join(',')})">${et.join('')}</div>`;
+}
 let D, i=0, diapos=[];
 function pinta(){
   const d=diapos[i], tot=diapos.length-1;
@@ -66,7 +78,8 @@ function pinta(){
   } else if(d.k==='dades'){
     cos=`<span class="osd">■ ON SOM · LA CLASSE EN CONJUNT</span>
       <p class="frase">De cada 100 alumnes de la classe, al 1r trimestre:</p>
-      <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span>${k===2&&DADES[3]!=null?`<em>Dins d'aquest ${DADES[2]}%: un <strong>${DADES[3]}%</strong> de la classe en té <strong>5 o més</strong></em>`:''}</div>`).join('')}</div>
+      <div class="fila-dades">${queso()}
+      <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span>${k===2&&DADES[3]!=null?`<em>Dins d'aquest ${DADES[2]}%: un <strong>${DADES[3]}%</strong> de la classe en té <strong>5 o més</strong></em>`:''}</div>`).join('')}</div></div>
       <p class="canvi">El 1r trimestre ja està fet. El 2n i la nota final encara són a les vostres mans.</p>`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else if(d.k==='salt'){
