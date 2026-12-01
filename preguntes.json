@@ -1,14 +1,13 @@
 {
   "titol": "Balanç del trimestre",
   "subtitol": "Escriu amb sinceritat: aquest full és per a tu i per al tutor. Te'l tornaré al març.",
-  "min": 2,
   "parts": {
     "1": "Les notes",
     "2": "Com has treballat",
     "3": "El segon trimestre"
   },
   "intro": [
-    "Agafa un full i posa-hi el teu nom. Hi haurà una pregunta cada vegada, amb el seu temps.",
+    "Agafa un full i posa-hi el teu nom. Hi haurà una pregunta cada vegada: pensa-la bé abans d'escriure.",
     "Ningú més no el llegirà: el guardaré jo i te'l tornaré al març, abans de les notes del segon trimestre, perquè comprovis si has fet el que has escrit."
   ],
   "final": [
@@ -19,77 +18,66 @@
     {
       "id": "notes",
       "part": 1,
-      "min": 4,
       "linies": 9,
       "text": "Quina nota creus que treuràs a cada matèria? Marca amb una creu les que et fan patir."
     },
     {
       "id": "orgull",
       "part": 1,
-      "min": 2,
       "linies": 3,
       "text": "De quina matèria creus que sortiràs millor? Què has fet per aconseguir-ho?"
     },
     {
       "id": "dol",
       "part": 1,
-      "min": 2,
       "linies": 3,
       "text": "Quina matèria creus que et pot quedar o et preocupa més? Per què creus que passa?"
     },
     {
       "id": "temps",
       "part": 1,
-      "min": 3,
       "linies": 3,
       "text": "Què encara pots canviar? Una feina per lliurar, parlar amb un profe, una cosa que vols que es tingui en compte…"
     },
     {
       "id": "esforc",
       "part": 2,
-      "min": 2,
       "linies": 2,
       "text": "Del 0 al 10, quant t'has esforçat de veritat? Explica el número."
     },
     {
       "id": "feines",
       "part": 2,
-      "min": 2,
       "linies": 2,
       "text": "Lliures les feines a temps? Quan no ho fas, què passa?"
     },
     {
       "id": "examen",
       "part": 2,
-      "min": 2,
       "linies": 3,
       "text": "Com estudies per a un examen i quan comences?"
     },
     {
       "id": "distreu",
       "part": 2,
-      "min": 2,
       "linies": 2,
       "text": "Què t'ha distret més aquest trimestre? (mòbil, son, parlar a classe…)"
     },
     {
       "id": "canvi",
       "part": 3,
-      "min": 3,
       "linies": 3,
       "text": "Una cosa que faràs diferent, ben concreta: què, quan i quants dies a la setmana."
     },
     {
       "id": "ajuda",
       "part": 3,
-      "min": 2,
       "linies": 3,
       "text": "Quina ajuda necessites? (del tutor, dels profes o de casa)"
     },
     {
       "id": "carta",
       "part": 3,
-      "min": 4,
       "linies": 6,
       "text": "Escriu-te un missatge per llegir-lo al març."
     }
