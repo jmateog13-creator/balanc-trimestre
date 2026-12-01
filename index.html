@@ -67,9 +67,9 @@ function pinta(){
     peu=`<span></span><span>Espai: següent →</span>`;
   } else if(d.k==='dades'){
     cos=`<span class="osd">■ ON SOM · LA CLASSE EN CONJUNT</span>
-      <p class="frase">De cada 100 alumnes de la classe, ara mateix:</p>
+      <p class="frase">De cada 100 alumnes de la classe, al 1r trimestre:</p>
       <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span>${k===2&&DADES[3]!=null?`<em>Dins d'aquest ${DADES[2]}%: un <strong>${DADES[3]}%</strong> de la classe en té <strong>5 o més</strong></em>`:''}</div>`).join('')}</div>
-      <p class="canvi">Encara hi ha coses que es poden canviar: l'avaluació és aquesta tarda.</p>`;
+      <p class="canvi">El 1r trimestre ja està fet. El 2n i la nota final encara els pots canviar.</p>`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else if(d.k==='taula'){
     cos=`<span class="osd">■ PER MATÈRIES · % D'ALUMNES DE LA CLASSE</span>

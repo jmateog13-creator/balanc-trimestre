@@ -1,14 +1,14 @@
 {
   "titol": "Balanç del trimestre",
-  "subtitol": "Escriu amb sinceritat: aquest full és per a tu i per al tutor. Te'l tornaré al març.",
+  "subtitol": "El 1r trimestre ja està fet. Escriu què faràs al 2n i per arribar bé al final de curs.",
   "parts": {
-    "1": "Les notes",
-    "2": "Com has treballat",
-    "3": "El segon trimestre"
+    "1": "Què n'aprenc del 1r trimestre",
+    "2": "Com treballaré a partir d'ara",
+    "3": "El meu compromís"
   },
   "intro": [
-    "Agafa un full i posa-hi el teu nom. Hi haurà una pregunta cada vegada: pensa-la bé abans d'escriure.",
-    "Ningú més no el llegirà: el guardaré jo i te'l tornaré al març, abans de les notes del segon trimestre, perquè comprovis si has fet el que has escrit."
+    "Les notes del 1r trimestre són del 1r. Avui pensem en el 2n i en la nota final.",
+    "Agafa un full i posa-hi el teu nom. Ningú més no el llegirà: el guardaré jo i te'l tornaré al març."
   ],
   "final": [
     "Comprova que hi has posat el nom, plega el full i lliura'l al profe.",
@@ -16,73 +16,73 @@
   ],
   "preguntes": [
     {
-      "id": "notes",
+      "id": "millorar",
       "part": 1,
-      "linies": 9,
-      "text": "Quina nota creus que treuràs a cada matèria? Marca amb una creu les que et fan patir.",
-      "ex": "Mates AS ✗, Anglès AN, Tecno NA ✗…"
+      "linies": 5,
+      "text": "Quines matèries vols millorar al 2n trimestre? Quina nota vols tenir-hi al final de curs?",
+      "ex": "«Tecno: ara crec que tinc NA, vull acabar el curs amb AS. Anglès: d'AS a AN»."
     },
     {
-      "id": "orgull",
+      "id": "continuar",
       "part": 1,
       "linies": 3,
-      "text": "De quina matèria creus que sortiràs millor? Què has fet per aconseguir-ho?",
-      "ex": "«Socials: he fet esquemes i he preguntat els dubtes»."
+      "text": "Què t'ha funcionat al 1r trimestre i continuaràs fent?",
+      "ex": "«A Socials fer esquemes m'ha anat bé: ho faré també a Bio-Geo»."
     },
     {
-      "id": "dol",
+      "id": "deixar",
       "part": 1,
       "linies": 3,
-      "text": "Quina matèria creus que et pot quedar o et preocupa més? Per què creus que passa?",
-      "ex": "«Mates: no vaig lliurar dues feines i vaig estudiar la nit abans»."
-    },
-    {
-      "id": "temps",
-      "part": 1,
-      "linies": 3,
-      "text": "Què encara pots canviar? Una feina per lliurar, parlar amb un profe, una cosa que vols que es tingui en compte…",
-      "ex": "«Lliurar avui el treball de Tecno» o «Explicar al profe per què vaig faltar a l'examen»."
+      "text": "Què no t'ha funcionat i canviaràs al 2n trimestre?",
+      "ex": "«Estudiar la nit abans. Començaré tres dies abans»."
     },
     {
       "id": "esforc",
       "part": 2,
       "linies": 2,
-      "text": "Del 0 al 10, quant t'has esforçat de veritat? Explica el número.",
-      "ex": "«Un 6: faig la feina a classe, però a casa gairebé no repasso»."
+      "text": "Del 0 al 10, quant t'esforçaràs al 2n trimestre? En què es notarà?",
+      "ex": "«Un 8: faré els deures el mateix dia i repassaré els caps de setmana»."
     },
     {
       "id": "feines",
       "part": 2,
       "linies": 2,
-      "text": "Lliures les feines a temps? Quan no ho fas, què passa?",
-      "ex": "«Gairebé sempre, però quan me n'oblido ja no les lliuro»."
+      "text": "Què faràs per lliurar totes les feines a temps?",
+      "ex": "«Apuntaré cada feina a l'agenda i miraré l'agenda cada tarda»."
     },
     {
       "id": "examen",
       "part": 2,
       "linies": 3,
-      "text": "Com estudies per a un examen i quan comences?",
-      "ex": "«El dia abans, rellegint els apunts» o «Tres dies abans, fent exercicis»."
+      "text": "Com prepararàs els exàmens i quan començaràs?",
+      "ex": "«Tres dies abans: resum el primer dia, exercicis el segon, repàs el tercer»."
     },
     {
       "id": "distreu",
       "part": 2,
-      "linies": 2,
-      "text": "Què t'ha distret més aquest trimestre? (mòbil, son, parlar a classe…)",
-      "ex": "«El mòbil mentre faig deures» o «Dormir poc entre setmana»."
+      "linies": 3,
+      "text": "Què et distreu més i què faràs perquè no et passi?",
+      "ex": "«El mòbil: el deixaré a la cuina mentre faig deures»."
+    },
+    {
+      "id": "objectiu",
+      "part": 3,
+      "linies": 4,
+      "text": "Escriu un objectiu per al 2n trimestre i un altre per al final de curs.",
+      "ex": "«2n trimestre: com a màxim 1 NA. Final de curs: tot aprovat i dos AN»."
     },
     {
       "id": "canvi",
       "part": 3,
       "linies": 3,
-      "text": "Una cosa que faràs diferent, ben concreta: què, quan i quants dies a la setmana.",
+      "text": "Una cosa que començaràs aquesta mateixa setmana: què, quan i quants dies.",
       "ex": "«Dilluns i dimecres, 30 minuts de mates a les 18 h, sense mòbil»."
     },
     {
       "id": "ajuda",
       "part": 3,
       "linies": 3,
-      "text": "Quina ajuda necessites? (del tutor, dels profes o de casa)",
+      "text": "Quina ajuda necessites per aconseguir-ho? (del tutor, dels profes o de casa)",
       "ex": "«Seure més endavant», «Que m'ensenyin a fer esquemes» o «Un lloc tranquil a casa»."
     },
     {
