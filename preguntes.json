@@ -21,21 +21,28 @@
       "part": 1,
       "min": 4,
       "linies": 9,
-      "text": "Escriu la nota de cada matèria. (Si encara no les tens, la que esperes treure.)"
+      "text": "Quina nota creus que treuràs a cada matèria? Marca amb una creu les que et fan patir."
     },
     {
       "id": "orgull",
       "part": 1,
       "min": 2,
       "linies": 3,
-      "text": "De quina nota estàs més orgullós o orgullosa? Què vas fer per aconseguir-la?"
+      "text": "De quina matèria creus que sortiràs millor? Què has fet per aconseguir-ho?"
     },
     {
       "id": "dol",
       "part": 1,
       "min": 2,
       "linies": 3,
-      "text": "Quina nota no t'esperaves o et dol més? Per què creus que ha passat?"
+      "text": "Quina matèria creus que et pot quedar o et preocupa més? Per què creus que passa?"
+    },
+    {
+      "id": "temps",
+      "part": 1,
+      "min": 3,
+      "linies": 3,
+      "text": "Què encara pots canviar? Una feina per lliurar, parlar amb un profe, una cosa que vols que es tingui en compte…"
     },
     {
       "id": "esforc",
