@@ -13,6 +13,7 @@ h1{font-size:26px;margin:0 0 2px}
 h2{font-size:17px;margin:16px 0 0;color:#a3004a;break-after:avoid}
 .q{break-inside:avoid;margin:0 0 6px}
 .q b{display:block;margin-top:10px}
+.t{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 0}.t th,.t td{border:1px solid #999;padding:3px 8px;text-align:left}.t th{background:#eee}.t td{height:20px}
 .ex{display:block;color:#555;font-size:13px;margin-top:2px}
 .l{border-bottom:1px solid #999;height:24px}
 .bar{display:flex;gap:10px;margin-bottom:14px}
@@ -25,6 +26,10 @@ button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #333;bac
 <h1>Balanç del trimestre</h1>
 <p style="margin:8px 0 10px"><b>Nom:</b> ______________________________ &nbsp; <b>Grup:</b> ______</p>
 <p class="sub" id="sub"></p>
+<table class="t"><tr><th>Matèria</th><th>Nota que crec que tinc al 1r</th><th>Nota que vull al final de curs</th></tr>
+<script>document.write(['Català','Castellà','Anglès','Mates','Bio-Geo','FiQ','Tecno','Socials','Música','Ed. Física','Francès o optativa','Projecte I','Projecte II'].map(m=>'<tr><td>'+m+'</td><td></td><td></td></tr>').join(''))</script>
+</table>
+<p style="font-size:12px;color:#555;margin:4px 0 0">AE excel·lent · AN notable · AS satisfactori · NA no assolit</p>
 <div id="llista"></div>
 <script>
 fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{

@@ -19,8 +19,8 @@
       "id": "millorar",
       "part": 1,
       "linies": 5,
-      "text": "Quines matèries vols millorar al 2n trimestre? Quina nota vols tenir-hi al final de curs?",
-      "ex": "«Tecno: ara crec que tinc NA, vull acabar el curs amb AS. Anglès: d'AS a AN»."
+      "text": "Mira la taula: a quines matèries vols millorar més? Què hauràs de fer diferent en cada una?",
+      "ex": "«Tecno: de NA a AS, lliurant totes les pràctiques. Anglès: d'AS a AN, fent els deures cada dia»."
     },
     {
       "id": "continuar",
