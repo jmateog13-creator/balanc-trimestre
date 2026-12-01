@@ -38,6 +38,13 @@ h1 span,.num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-backg
 .dades em{display:block;margin-top:12px;background:#ff6b8b33;border-radius:12px;padding:10px 14px;font:700 clamp(15px,1.5vw,25px)/1.25 var(--text);font-style:normal}
 .dades em strong{color:#ff9db2;font-size:1.15em}
 .dades span{font:700 clamp(16px,1.7vw,28px) var(--text)}
+.ex{margin:0;font:400 clamp(18px,2vw,32px)/1.35 var(--text);color:var(--suau);background:#ffffff12;border-left:6px solid var(--g2);border-radius:12px;padding:12px 20px;max-width:34em}
+.ex b{color:var(--g2)}
+.taula{border-collapse:separate;border-spacing:3px;width:100%;max-width:1300px;font:700 clamp(13px,1.45vw,25px)/1.1 var(--text);font-variant-numeric:tabular-nums}
+.taula th,.taula td{padding:clamp(3px,.8vh,10px) 12px;background:#ffffff12;border-radius:6px;text-align:center}
+.taula th:first-child,.taula td:first-child{text-align:left}
+.taula thead th{background:#ffffff26}
+.taula .na{background:#ff6b8b40;color:#ffd0d9}
 .canvi{background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--fosc);border-radius:18px;padding:16px 24px;font:900 clamp(20px,2.4vw,40px)/1.25 var(--display);margin:0}
 @keyframes parp{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -49,6 +56,8 @@ h1 span,.num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-backg
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* percentatges del grup: NO es desen al repositori; van a l'enllaç després de # (tot aprovat, 1-2 NA, 3 o més, i opcionalment 5 o més) i no s'envien a cap servidor */
 const DADES=(()=>{ const m=location.hash.match(/^#d=(\d+),(\d+),(\d+)(?:,(\d+))?/); return m?m.slice(1).map(x=>x==null?null:Number(x)):null; })();
+const MATERIES=['Català','Castellà','Anglès','Mates','Bio-Geo','FiQ','Tecno','Socials','Música','Ed. Física','Optativa','Projecte I','Projecte II'];
+const TAULA=(()=>{ const m=location.hash.match(/&m=([\d,]+)/); const a=m?m[1].split(',').map(Number):[]; return a.length===MATERIES.length*4?a:null; })();
 let D, i=0, diapos=[];
 function pinta(){
   const d=diapos[i], tot=diapos.length-1;
@@ -62,8 +71,13 @@ function pinta(){
       <div class="dades">${[['ho tenen tot aprovat','#7ee8a2'],['tenen 1 o 2 matèries no assolides','#ffd166'],['en tenen 3 o més','#ff6b8b']].map(([t,c],k)=>`<div style="border-top:8px solid ${c}"><b>${DADES[k]}%</b><span>${t}</span>${k===2&&DADES[3]!=null?`<em>Dins d'aquest ${DADES[2]}%: un <strong>${DADES[3]}%</strong> de la classe en té <strong>5 o més</strong></em>`:''}</div>`).join('')}</div>
       <p class="canvi">Encara hi ha coses que es poden canviar: l'avaluació és aquesta tarda.</p>`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
+  } else if(d.k==='taula'){
+    cos=`<span class="osd">■ PER MATÈRIES · % D'ALUMNES DE LA CLASSE</span>
+      <table class="taula"><thead><tr><th>Matèria</th><th>Excel·lent (AE)</th><th>Notable (AN)</th><th>Satisfactori (AS)</th><th class="na">No assolit (NA)</th></tr></thead>
+      <tbody>${MATERIES.map((m,k)=>`<tr><td>${m}</td>${TAULA.slice(k*4,k*4+4).map((v,j)=>`<td${j===3?' class="na"':''}>${v}%</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else if(d.k==='q'){
-    cos=`<span class="osd" style="color:var(--g2)">PART ${d.p.part} · ${esc((D.parts[d.p.part]||'').toUpperCase())}</span><span class="num">${String(d.j+1).padStart(2,'0')} / ${String(D.preguntes.length).padStart(2,'0')}</span><p class="q">${esc(d.p.text)}</p>`;
+    cos=`<span class="osd" style="color:var(--g2)">PART ${d.p.part} · ${esc((D.parts[d.p.part]||'').toUpperCase())}</span><span class="num">${String(d.j+1).padStart(2,'0')} / ${String(D.preguntes.length).padStart(2,'0')}</span><p class="q">${esc(d.p.text)}</p>${d.p.ex?`<p class="ex"><b>Per exemple:</b> ${esc(d.p.ex)}</p>`:''}`;
     peu=`<span>← Enrere</span><span>Espai: següent →</span>`;
   } else {
     cos=`<span class="osd">■ FINAL</span><h1>Gràcies<span>.</span></h1>${D.final.map(x=>`<p class="frase">${esc(x)}</p>`).join('')}`;
@@ -78,7 +92,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F') document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 });
 $('#app').addEventListener('click',e=>{ if(e.target.closest('[data-go]')) return mou(1); if(e.target.closest('a')) return; mou(e.clientX<innerWidth/3?-1:1); });
-fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{ D=j; diapos=[{k:'portada'},...(DADES?[{k:'dades'}]:[]),...D.preguntes.map((p,j)=>({k:'q',p,j})),{k:'final'}]; pinta(); });
+fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{ D=j; diapos=[{k:'portada'},...(DADES?[{k:'dades'}]:[]),...(TAULA?[{k:'taula'}]:[]),...D.preguntes.map((p,j)=>({k:'q',p,j})),{k:'final'}]; pinta(); });
 </script>
 </body>
 </html>

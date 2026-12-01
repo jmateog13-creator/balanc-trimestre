@@ -7,3 +7,4 @@ Tutoria de final de trimestre: reflexió sobre les notes, la manera de treballar
 - `preguntes.json`: preguntes i línies del full (`linies`). Es pot editar.
 
 Opcional: diapositiva «On som» amb percentatges del grup. No es desen al repositori: s'afegeixen a l'enllaç, `index.html#d=tot_aprovat,1-2_NA,3_o_més,5_o_més` (l'últim és opcional) (percentatges d'alumnes, números enters).
+Diapositiva de taula per matèries (també opcional i fora del repositori): s'afegeix `&m=` amb AE,AN,AS,NA de cada matèria en l'ordre de `MATERIES`. Les matèries amb menys de 10 alumnes no hi surten. Cada pregunta té un exemple (`ex`).

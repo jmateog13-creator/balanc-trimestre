@@ -13,6 +13,7 @@ h1{font-size:26px;margin:0 0 2px}
 h2{font-size:17px;margin:16px 0 0;color:#a3004a;break-after:avoid}
 .q{break-inside:avoid;margin:0 0 6px}
 .q b{display:block;margin-top:10px}
+.ex{display:block;color:#555;font-size:13px;margin-top:2px}
 .l{border-bottom:1px solid #999;height:24px}
 .bar{display:flex;gap:10px;margin-bottom:14px}
 button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #333;background:#fff;cursor:pointer}
@@ -28,7 +29,7 @@ button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #333;bac
 <script>
 fetch('preguntes.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
   document.getElementById('sub').textContent=D.subtitol;
-  let ant=0; document.getElementById('llista').innerHTML=D.preguntes.map((p,i)=>{ const cap=p.part!==ant?`<h2>Part ${p.part} · ${D.parts[p.part]}</h2>`:''; ant=p.part; return cap+`<div class="q"><b>${i+1}. ${p.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</b>${'<div class="l"></div>'.repeat(p.linies||2)}</div>`; }).join('');
+  let ant=0; document.getElementById('llista').innerHTML=D.preguntes.map((p,i)=>{ const cap=p.part!==ant?`<h2>Part ${p.part} · ${D.parts[p.part]}</h2>`:''; ant=p.part; return cap+`<div class="q"><b>${i+1}. ${p.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</b>${p.ex?`<i class="ex">Per exemple: ${p.ex}</i>`:''}${'<div class="l"></div>'.repeat(p.linies||2)}</div>`; }).join('');
 });
 </script>
 </body>
